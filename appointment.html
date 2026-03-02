@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>
+// Data will be passed from backend
+let agronomistsData = {{ agronomists_json | safe }};
+
+function updateDistricts() {
+  let province = document.getElementById("province").value;
+  let districts = Object.keys(agronomistsData[province] || {});
+  let districtSelect = document.getElementById("district");
+  districtSelect.innerHTML = "<option value='' disabled selected>Select District</option>";
+  for (let d of districts) {
+    districtSelect.innerHTML += `<option value='${d}'>${d}</option>`;
+  }
+}
+
+function updateSectors() {
+  let province = document.getElementById("province").value;
+  let district = document.getElementById("district").value;
+  let sectors = Object.keys(agronomistsData[province][district] || {});
+  let sectorSelect = document.getElementById("sector");
+  sectorSelect.innerHTML = "<option value='' disabled selected>Select Sector</option>";
+  for (let s of sectors) {
+    sectorSelect.innerHTML += `<option value='${s}'>${s}</option>`;
+  }
+}
+
+function updateAgronomists() {
+  let province = document.getElementById("province").value;
+  let district = document.getElementById("district").value;
+  let sector = document.getElementById("sector").value;
+  let agronomist = agronomistsData[province][district][sector];
+  document.getElementById("agronomist").value = agronomist;
+}
+</script>
+</head>
+<body>
+
+<div class="logo-container">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+</div>
+
+<div class="upload-container">
+  <h2>Book Appointment with Agronomist</h2>
+  <form action="/book" method="post">
+    
+    <input type="text" name="name" placeholder="Your Name" required><br><br>
+    <input type="text" name="contact" placeholder="Phone or Email" required><br><br>
+
+    <select id="province" name="province" onchange="updateDistricts()" required>
+      <option value="" disabled selected>Select Your Province</option>
+      {% for prov in agronomists_json.keys() %}
+      <option value="{{ prov }}">{{ prov }}</option>
+      {% endfor %}
+    </select><br><br>
+
+    <select id="district" name="district" onchange="updateSectors()" required>
+      <option value="" disabled>Select District First</option>
+    </select><br><br>
+
+    <select id="sector" name="sector" onchange="updateAgronomists()" required>
+      <option value="" disabled>Select Sector First</option>
+    </select><br><br>
+
+    <input type="text" id="agronomist" name="agronomist" placeholder="Assigned Agronomist" readonly><br><br>
+
+    <input type="date" name="date" required><br><br>
+    <input type="time" name="time" required><br><br>
+
+    <textarea name="message" placeholder="Describe problem (optional)"></textarea><br><br>
+
+    <button type="submit">Book Appointment</button>
+  </form>
+
+</div>
+
+</body>
+</html>

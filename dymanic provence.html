@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script>
+let agronomistsData = {{ agronomists_json | safe }};
+
+function updateDistricts() {
+  let province = document.getElementById("province").value;
+  let districts = Object.keys(agronomistsData[province] || {});
+  let districtSelect = document.getElementById("district");
+  districtSelect.innerHTML = "<option disabled selected>Select District</option>";
+  for (let d of districts) districtSelect.innerHTML += `<option value='${d}'>${d}</option>`;
+}
+function updateSectors() {
+  let province = document.getElementById("province").value;
+  let district = document.getElementById("district").value;
+  let sectors = Object.keys(agronomistsData[province][district] || {});
+  let sectorSelect = document.getElementById("sector");
+  sectorSelect.innerHTML = "<option disabled selected>Select Sector</option>";
+  for (let s of sectors) sectorSelect.innerHTML += `<option value='${s}'>${s}</option>`;
+}
+function updateAgronomists() {
+  let province = document.getElementById("province").value;
+  let district = document.getElementById("district").value;
+  let sector = document.getElementById("sector").value;
+  document.getElementById("agronomist").value = agronomistsData[province][district][sector];
+}
+</script>
+</head>
+<body>
+<h2>Book Appointment</h2>
+<form method="post" action="/book">
+  Contact: <input type="text" name="contact" required><br><br>
+  Province: <select id="province" name="province" onchange="updateDistricts()" required>
+    <option disabled selected>Select Province</option>
+    {% for prov in agronomists_json.keys() %}<option value="{{ prov }}">{{ prov }}</option>{% endfor %}
+  </select><br><br>
+  District: <select id="district" name="district" onchange="updateSectors()" required></select><br><br>
+  Sector: <select id="sector" name="sector" onchange="updateAgronomists()" required></select><br><br>
+  Agronomist: <input type="text" id="agronomist" name="agronomist" readonly><br><br>
+  Date: <input type="date" name="date" required><br><br>
+  Time: <input type="time" name="time" required><br><br>
+  Message: <textarea name="message"></textarea><br><br>
+  <button type="submit">Book Appointment</button>
+</form>
+</body>
+</html>

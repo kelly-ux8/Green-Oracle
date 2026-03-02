@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<title>Dashboard</title>
+</head>
+<body>
+<h2>Welcome, {{ username }}!</h2>
+<p>
+<a href="/logout">Logout</a> | 
+<a href="/appointment">Book Appointment</a>
+</p>
+
+<h3>Upload Plant Image for Disease Detection</h3>
+<form action="/predict" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" required><br><br>
+    <button type="submit">Upload & Detect</button>
+</form>
+</body>
+</html>

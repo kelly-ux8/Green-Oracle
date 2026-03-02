@@ -1,0 +1,21 @@
+<div class="result-container">
+    <img src="{{ url_for('static', filename='uploads/' + image) }}">
+    <h2>Disease Detected: {{ disease }}</h2>
+    <h3>Confidence: {{ confidence }}%</h3>
+
+    <h3>Affected Parts:</h3>
+    <ul>{% for part in affected_parts %}<li>{{ part }}</li>{% endfor %}</ul>
+
+    <h3>Symptoms:</h3>
+    <ul>{% for part,symptom in symptoms.items() %}<li><strong>{{ part }}:</strong> {{ symptom }}</li>{% endfor %}</ul>
+
+    <h3>Prevention Tips:</h3>
+    <ul>{% for tip in prevention %}<li>{{ tip }}</li>{% endfor %}</ul>
+
+    <h3>Chemical Treatment:</h3><p>{{ treatment_chemical }}</p>
+    <h3>Organic Treatment:</h3><p>{{ treatment_organic }}</p>
+    <h3>Safety Precautions:</h3><p>{{ safety }}</p>
+    <h3>Growth Support:</h3><p>{{ growth_support }}</p>
+
+    <br><a href="/dashboard">Back</a>
+</div>
